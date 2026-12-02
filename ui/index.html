@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aquatify Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <rect x="4" y="10" width="2.5" height="6" rx="1.25" fill="currentColor" stroke="none" />
+            <rect x="8.5" y="6" width="2.5" height="12" rx="1.25" fill="currentColor" stroke="none" />
+            <rect x="13" y="4" width="2.5" height="16" rx="1.25" fill="currentColor" stroke="none" />
+            <rect x="17.5" y="8" width="2.5" height="8" rx="1.25" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Aquatify</div>
+          <div class="brand-sub">Rust Studio v1.0</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-tab="overview" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-tab="marketplace" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>Marketplace</span>
+        </button>
+        <button class="nav-item" data-tab="themes" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          <span>Themes</span>
+        </button>
+        <button class="nav-item" data-tab="extensions" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          <span>Extensions &amp; Apps</span>
+        </button>
+        <button class="nav-item" data-tab="watcher" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings &amp; Hook</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill" id="spotify-live-pill">
+          <span class="dot" id="spotify-dot"></span>
+          <span id="spotify-live-text">Checking Spotify...</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Overview</h1>
+          <p class="subtitle" id="page-subtitle">Rust-native Spotify patcher, marketplace, theme studio, and auto-open companion</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary" id="btn-launch-spotify" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            <span>Launch Spotify</span>
+          </button>
+          <button class="btn btn-primary" id="btn-apply-now" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Apply &amp; Restart</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Tab: Overview -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="kpi-grid">
+          <article class="glass-card kpi-card">
+            <div class="kpi-label">Patch State</div>
+            <div class="kpi-value" id="kpi-state">--</div>
+            <div class="kpi-meta" id="kpi-path">Detecting Spotify installation...</div>
+          </article>
+          <article class="glass-card kpi-card">
+            <div class="kpi-label">Active Theme</div>
+            <div class="kpi-value" id="kpi-theme">AquatifyObsidian</div>
+            <div class="kpi-meta" id="kpi-scheme">Scheme: Aqua</div>
+          </article>
+          <article class="glass-card kpi-card">
+            <div class="kpi-label">Extensions &amp; Apps</div>
+            <div class="kpi-value" id="kpi-ext-count">0</div>
+            <div class="kpi-meta" id="kpi-apps-meta">0 custom apps</div>
+          </article>
+          <article class="glass-card kpi-card">
+            <div class="kpi-label">Spotify Watcher</div>
+            <div class="kpi-value" id="kpi-watcher">Active</div>
+            <div class="kpi-meta">Auto-opens on Spotify launch</div>
+          </article>
+        </div>
+
+        <div class="split-grid">
+          <article class="glass-card" style="grid-column: 1 / -1;">
+            <div class="card-header">
+              <h2>Spotify Installation Path</h2>
+              <span class="badge">Manual Override</span>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <input id="input-spotify-path" type="text" placeholder="e.g. C:\Users\YourName\AppData\Roaming\Spotify" style="flex:1; padding:10px 14px; border-radius:12px; border:1px solid var(--border-subtle); background:rgba(9,12,18,0.7); color:var(--text-primary); font-family:'JetBrains Mono', monospace; font-size:0.84rem;" />
+              <button class="btn btn-secondary" id="btn-save-path" type="button">Save Path</button>
+            </div>
+          </article>
+
+          <article class="glass-card">
+            <div class="card-header">
+              <h2>Quick Actions</h2>
+              <span class="badge">Engine: aquatify-core</span>
+            </div>
+            <div class="action-stack">
+              <button class="action-row" id="btn-backup" type="button">
+                <div>
+                  <div class="action-title">Backup &amp; Extract Spotify</div>
+                  <div class="action-desc">Snapshots original xpui.spa &amp; login.spa archives</div>
+                </div>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+              <button class="action-row" id="btn-restore" type="button">
+                <div>
+                  <div class="action-title">Restore Vanilla Spotify</div>
+                  <div class="action-desc">Removes all patches and restores backed up .spa files</div>
+                </div>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="glass-card">
+            <div class="card-header">
+              <h2>Activity Console</h2>
+              <button class="btn-ghost" id="btn-clear-log" type="button">Clear</button>
+            </div>
+            <pre class="console-box" id="console-log">[aquatify] Initializing Rust studio...</pre>
+          </article>
+        </div>
+      </section>
+
+      <!-- Tab: Marketplace -->
+      <section class="tab-panel" id="tab-marketplace">
+        <div class="glass-card mkt-header-card">
+          <div class="mkt-toolbar">
+            <div class="mkt-subtabs" role="tablist" aria-label="Marketplace Categories">
+              <button class="mkt-subtab active" data-mkt-kind="all" type="button">All</button>
+              <button class="mkt-subtab" data-mkt-kind="extension" type="button">Extensions</button>
+              <button class="mkt-subtab" data-mkt-kind="theme" type="button">Themes</button>
+              <button class="mkt-subtab" data-mkt-kind="snippet" type="button">Snippets</button>
+              <button class="mkt-subtab" data-mkt-kind="custom_app" type="button">Apps</button>
+              <button class="mkt-subtab" data-mkt-kind="installed" type="button">Installed</button>
+            </div>
+            <div class="mkt-controls">
+              <div class="mkt-search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input id="mkt-search" type="search" placeholder="Search mods, themes, authors..." />
+              </div>
+              <select id="mkt-sort" class="mkt-select" aria-label="Sort Marketplace">
+                <option value="stars">Most Popular</option>
+                <option value="name">Name (A-Z)</option>
+              </select>
+              <button class="btn btn-secondary" id="btn-sync-mkt" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                <span>Sync GitHub</span>
+              </button>
+            </div>
+          </div>
+          <div class="mkt-meta-bar">
+            <span class="badge" id="market-count-badge">0 items</span>
+            <span class="action-desc">Includes all bundled Spicetify mods, snippets, custom apps, and live GitHub community plugins</span>
+          </div>
+        </div>
+        <div class="mkt-grid" id="marketplace-grid"></div>
+      </section>
+
+      <!-- Tab: Themes -->
+      <section class="tab-panel" id="tab-themes">
+        <div class="glass-card">
+          <div class="card-header">
+            <h2>Installed Themes</h2>
+            <span class="badge" id="theme-count-badge">0 themes</span>
+          </div>
+          <div class="theme-grid" id="theme-grid"></div>
+        </div>
+      </section>
+
+      <!-- Tab: Extensions & Custom Apps -->
+      <section class="tab-panel" id="tab-extensions">
+        <div class="glass-card">
+          <div class="card-header">
+            <h2>Custom Apps (Spotify Sidebar)</h2>
+            <span class="badge" id="app-count-badge">0 apps</span>
+          </div>
+          <div class="ext-list" id="custom-apps-list"></div>
+        </div>
+        <div class="glass-card">
+          <div class="card-header">
+            <h2>Extensions</h2>
+            <span class="badge" id="ext-count-badge">0 available</span>
+          </div>
+          <div class="ext-list" id="ext-list"></div>
+        </div>
+      </section>
+
+      <!-- Tab: Settings & Hook -->
+      <section class="tab-panel" id="tab-watcher">
+        <div class="glass-card">
+          <div class="card-header">
+            <h2>Spotify In-App Settings &amp; Launch Hook</h2>
+            <span class="badge">Windows + Spotify</span>
+          </div>
+          <div class="toggle-list">
+            <label class="toggle-row">
+              <div>
+                <div class="toggle-title">Auto-open Aquatify when Spotify opens</div>
+                <div class="toggle-desc">Detects Spotify.exe launch in the background and brings Aquatify Studio forward</div>
+              </div>
+              <input type="checkbox" id="chk-auto-open" checked />
+            </label>
+            <label class="toggle-row">
+              <div>
+                <div class="toggle-title">Auto-reapply patches after Spotify update</div>
+                <div class="toggle-desc">Automatically re-backs up and reapplies your theme if a Spotify update resets xpui.spa</div>
+              </div>
+              <input type="checkbox" id="chk-auto-reapply" checked />
+            </label>
+            <label class="toggle-row">
+              <div>
+                <div class="toggle-title">Start Aquatify Watcher with Windows</div>
+                <div class="toggle-desc">Registers minimized tray watcher in HKCU\Software\Microsoft\Windows\CurrentVersion\Run</div>
+              </div>
+              <input type="checkbox" id="chk-autostart" checked />
+            </label>
+            <label class="toggle-row">
+              <div>
+                <div class="toggle-title">Experimental Features (Spotify Profile Menu)</div>
+                <div class="toggle-desc">Injects expFeatures.js so you can toggle hidden Spotify client flags in-app</div>
+              </div>
+              <input type="checkbox" id="chk-exp-features" checked />
+            </label>
+            <label class="toggle-row">
+              <div>
+                <div class="toggle-title">Home Config (Rearrange Home Page)</div>
+                <div class="toggle-desc">Injects homeConfig.js to reorder or hide sections on Spotify Home</div>
+              </div>
+              <input type="checkbox" id="chk-home-config" checked />
+            </label>
+            <label class="toggle-row">
+              <div>
+                <div class="toggle-title">Sidebar Config (Pin / Hide Sidebar Items)</div>
+                <div class="toggle-desc">Injects sidebarConfig.js to customize Spotify's left navigation rail</div>
+              </div>
+              <input type="checkbox" id="chk-sidebar-config" checked />
+            </label>
+            <label class="toggle-row">
+              <div>
+                <div class="toggle-title">Inject Custom CSS &amp; Replace Colors</div>
+                <div class="toggle-desc">Applies user.css and colors.css from the active theme</div>
+              </div>
+              <input type="checkbox" id="chk-inject-css" checked />
+            </label>
+            <label class="toggle-row">
+              <div>
+                <div class="toggle-title">Inject Theme JavaScript (theme.js)</div>
+                <div class="toggle-desc">Runs custom theme.js scripts if provided by the active theme</div>
+              </div>
+              <input type="checkbox" id="chk-inject-js" checked />
+            </label>
+            <label class="toggle-row">
+              <div>
+                <div class="toggle-title">Disable Sentry telemetry &amp; UI logging</div>
+                <div class="toggle-desc">Prevents console errors and click telemetry from being sent to Spotify servers</div>
+              </div>
+              <input type="checkbox" id="chk-sentry" checked />
+            </label>
+          </div>
+          <div class="form-footer">
+            <button class="btn btn-primary" id="btn-save-hooks" type="button">Save Settings</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

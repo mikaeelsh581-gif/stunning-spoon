@@ -1,0 +1,220 @@
+/* Mikaeel Them — 60FPS Frosted Glass & Light Aqua Edition */
+:root, .encore-dark-theme, .encore-base-set {
+  --mikaeel-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --mikaeel-glass-bg: rgba(19, 25, 36, 0.52);
+  --mikaeel-glass-hover: rgba(28, 37, 54, 0.68);
+  --mikaeel-glass-blur: blur(24px) saturate(160%);
+  --mikaeel-glass-border: 1px solid rgba(255, 255, 255, 0.10);
+  --mikaeel-glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --mikaeel-aqua-border: 1px solid rgba(var(--spice-rgb-button, 92, 225, 230), 0.42);
+  --mikaeel-glow: 0 0 24px rgba(var(--spice-rgb-button, 92, 225, 230), 0.34);
+}
+
+/* 60FPS Keyframes (GPU-composited transform + opacity only) */
+@keyframes mikaeelFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes mikaeelAquaPulse {
+  0%, 100% { box-shadow: 0 0 12px rgba(var(--spice-rgb-button, 92, 225, 230), 0.28); }
+  50% { box-shadow: 0 0 24px rgba(var(--spice-rgb-button, 92, 225, 230), 0.52); }
+}
+
+/* 60% Obsidian Canvas with Layered Ambient Aqua Glow */
+.Root__main-view {
+  background-color: var(--spice-main, #090C12) !important;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 18% 0%, rgba(var(--spice-rgb-button, 92, 225, 230), 0.14), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 88% 95%, rgba(var(--spice-rgb-button, 92, 225, 230), 0.08), transparent 60%) !important;
+}
+
+.main-view-container__scroll-node-child,
+.main-home-homeHeader {
+  background-color: transparent !important;
+  animation: mikaeelFadeUp 320ms var(--mikaeel-ease) both;
+}
+
+/* 30% Frosted Glass Panels (Sidebar, Library, Right Panel, Topbar) */
+.Root__top-container {
+  background-color: var(--spice-main, #090C12) !important;
+}
+
+.Root__nav-bar,
+.main-yourLibraryX-entryPoints,
+.main-yourLibraryX-libraryContainer,
+.Root__right-sidebar > div,
+.main-topBar-background {
+  background: var(--mikaeel-glass-bg) !important;
+  -webkit-backdrop-filter: var(--mikaeel-glass-blur);
+  backdrop-filter: var(--mikaeel-glass-blur);
+  border: var(--mikaeel-glass-border) !important;
+  box-shadow: var(--mikaeel-glass-specular);
+  border-radius: 16px !important;
+  transition: background-color 220ms var(--mikaeel-ease), border-color 220ms var(--mikaeel-ease);
+}
+
+/* Frosted Glass Now-Playing Bar */
+.Root__now-playing-bar,
+.main-nowPlayingBar-container {
+  background: rgba(12, 16, 24, 0.62) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+  border-top: var(--mikaeel-glass-border);
+  box-shadow: var(--mikaeel-glass-specular), 0 -10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Glass Cards & Home Shortcuts with 60FPS GPU Lift */
+.main-card-card,
+.view-homeShortcutsGrid-shortcut {
+  background: var(--mikaeel-glass-bg) !important;
+  -webkit-backdrop-filter: var(--mikaeel-glass-blur);
+  backdrop-filter: var(--mikaeel-glass-blur);
+  border: var(--mikaeel-glass-border) !important;
+  box-shadow: var(--mikaeel-glass-specular);
+  border-radius: 14px !important;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 240ms var(--mikaeel-ease),
+    background-color 240ms var(--mikaeel-ease),
+    border-color 240ms var(--mikaeel-ease),
+    box-shadow 240ms var(--mikaeel-ease);
+}
+
+.main-card-card:hover,
+.view-homeShortcutsGrid-shortcut:hover {
+  transform: translate3d(0, -4px, 0) scale(1.012);
+  background: var(--mikaeel-glass-hover) !important;
+  border: var(--mikaeel-aqua-border) !important;
+  box-shadow: var(--mikaeel-glass-specular), 0 14px 32px rgba(0, 0, 0, 0.42);
+}
+
+/* Smooth 60FPS Tracklist Row Slide */
+.main-trackList-trackListRow {
+  border-radius: 10px !important;
+  will-change: transform;
+  transition: transform 180ms var(--mikaeel-ease), background-color 180ms var(--mikaeel-ease);
+}
+
+.main-trackList-trackListRow:hover {
+  transform: translate3d(4px, 0, 0);
+  background: rgba(var(--spice-rgb-button, 92, 225, 230), 0.08) !important;
+}
+
+/* Frosted Context Menus & Popovers */
+.main-contextMenu-menu,
+.GenericModal,
+[data-testid="context-menu"] {
+  background: rgba(14, 19, 29, 0.78) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  backdrop-filter: blur(26px) saturate(165%);
+  border: var(--mikaeel-glass-border) !important;
+  box-shadow: var(--mikaeel-glass-specular), 0 20px 50px rgba(0, 0, 0, 0.55);
+  border-radius: 14px !important;
+  animation: mikaeelFadeUp 200ms var(--mikaeel-ease) both;
+}
+
+/* Rounded Artwork with Smooth Hover Scale */
+.main-image-image,
+.main-cardImage-image,
+.main-coverSlotCollapsed-container img {
+  border-radius: 10px !important;
+  transition: transform 260ms var(--mikaeel-ease);
+}
+
+.main-card-card:hover .main-cardImage-image {
+  transform: scale(1.03);
+}
+
+/* Glass Search Pill */
+.x-searchInput-searchInputInput,
+input[data-testid="search-input"] {
+  background: var(--mikaeel-glass-bg) !important;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: var(--mikaeel-glass-border) !important;
+  border-radius: 9999px !important;
+  color: var(--spice-text, #F1F5F9) !important;
+  transition: border-color 180ms var(--mikaeel-ease), box-shadow 180ms var(--mikaeel-ease);
+}
+
+.x-searchInput-searchInputInput:focus,
+input[data-testid="search-input"]:focus {
+  border-color: var(--spice-button, #5CE1E6) !important;
+  box-shadow: 0 0 0 2px rgba(var(--spice-rgb-button, 92, 225, 230), 0.30) !important;
+}
+
+/* 10% Light Aqua Play CTAs with 60FPS Spring & Glow */
+.main-playButton-PlayButton,
+button[data-testid="play-button"],
+button[data-testid="control-button-playpause"] {
+  background-color: var(--spice-button, #5CE1E6) !important;
+  color: #061014 !important;
+  border-radius: 9999px !important;
+  will-change: transform;
+  transition: transform 180ms var(--mikaeel-ease), box-shadow 180ms var(--mikaeel-ease), background-color 180ms var(--mikaeel-ease);
+}
+
+.main-playButton-PlayButton:hover,
+button[data-testid="play-button"]:hover,
+button[data-testid="control-button-playpause"]:hover {
+  transform: scale(1.07);
+  background-color: var(--spice-button-active, #7AEBF0) !important;
+  animation: mikaeelAquaPulse 2s ease-in-out infinite;
+}
+
+.main-playButton-PlayButton:active,
+button[data-testid="play-button"]:active {
+  transform: scale(0.96);
+}
+
+/* Progress Bar & Volume */
+.progress-bar__fg,
+.epWhU7hHGyiBoxmWmHwR {
+  background-color: var(--spice-button, #5CE1E6) !important;
+}
+
+.progress-bar__slider {
+  background-color: var(--spice-button-active, #7AEBF0) !important;
+  box-shadow: var(--mikaeel-glow);
+}
+
+/* Tabular Numerals & Clean Headings */
+.main-trackList-rowSectionIndex,
+.playback-bar__progress-time-elapsed,
+.main-playbackBarRemainingTime-container,
+.main-trackList-rowDuration {
+  font-variant-numeric: tabular-nums;
+}
+
+h1, h2, .main-shelf-title, .main-entityTitle-titleText {
+  letter-spacing: -0.02em;
+  color: var(--spice-text, #F1F5F9) !important;
+}
+
+/* Thin Aqua Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--spice-rgb-button, 92, 225, 230), 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--spice-rgb-button, 92, 225, 230), 0.58);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}
